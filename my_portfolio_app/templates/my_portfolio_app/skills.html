@@ -1,0 +1,34 @@
+{% extends "my_portfolio_app/base.html" %}
+
+{% block title %}Skills{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Skills</h1>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-12">
+      {% if skills %}
+        <div class="row g-3">
+          {% for skill in skills %}
+            <div class="col-md-6 col-lg-4">
+              <div class="bg-white border rounded-3 p-3 h-100">
+                <div class="fw-semibold">{{ skill.name }}</div>
+                {% if skill.category %}
+                  <div class="muted-small">{{ skill.category }}</div>
+                {% endif %}
+                <div class="mt-2">
+                  <span class="badge text-bg-primary">{{ skill.get_level_display }}</span>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="alert alert-info">Add skills in the admin.</div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+

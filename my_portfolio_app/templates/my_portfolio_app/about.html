@@ -1,0 +1,99 @@
+{% extends "my_portfolio_app/base.html" %}
+
+{% block title %}About - {% if profile %}{{ profile.name }}{% endif %}{% endblock %}
+
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="bg-white border rounded-3 p-4 h-100">
+        <div class="d-flex align-items-center gap-3">
+          {% if profile and profile.avatar %}
+            <img class="portfolio-avatar" src="{{ profile.avatar.url }}" alt="Avatar" />
+          {% else %}
+            <div class="portfolio-avatar bg-secondary d-inline-flex align-items-center justify-content-center text-white" style="font-weight: 600">?</div>
+          {% endif %}
+          <div>
+            <div class="fw-semibold fs-5">{{ profile.name }}</div>
+            {% if profile.headline %}
+              <div class="muted-small">{{ profile.headline }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <hr />
+
+        {% if profile.bio %}
+          <div class="text-muted">{{ profile.bio }}</div>
+        {% endif %}
+
+        {% if profile.location %}
+          <div class="mt-3 muted-small">Location: {{ profile.location }}</div>
+        {% endif %}
+
+        {% if profile.email %}
+          <div class="mt-2">
+            <a class="text-decoration-none" href="mailto:{{ profile.email }}">Contact via email</a>
+          </div>
+        {% endif %}
+
+        {% if profile.github_url %}
+          <div class="mt-3">
+            <a class="btn btn-sm btn-outline-primary w-100" href="{{ profile.github_url }}" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        {% endif %}
+
+        {% if profile.linkedin_url %}
+          <div class="mt-2">
+            <a class="btn btn-sm btn-outline-primary w-100" href="{{ profile.linkedin_url }}" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        {% endif %}
+
+        {% if profile.cv %}
+          <div class="mt-3">
+            <a class="btn btn-sm btn-primary w-100" href="{% url 'resume' %}">Download Resume</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="bg-white border rounded-3 p-4">
+        <h2 class="h4 mb-3">Experience</h2>
+        <div class="d-flex flex-column gap-3">
+          {% for exp in experiences %}
+            <div class="border rounded-3 p-3">
+              <div class="fw-semibold">{{ exp.role }}</div>
+              <div class="muted-small">{{ exp.company }}{% if exp.location %} • {{ exp.location }}{% endif %}</div>
+              <div class="muted-small">
+                {{ exp.start_date }} - {% if exp.end_date %}{{ exp.end_date }}{% else %}Present{% endif %}
+              </div>
+              {% if exp.description %}
+                <div class="mt-2">{{ exp.description|linebreaks }}</div>
+              {% endif %}
+            </div>
+          {% empty %}
+            <div class="text-muted">Add experience in the admin.</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if testimonials %}
+        <div class="bg-white border rounded-3 p-4 mt-4">
+          <h2 class="h4 mb-3">Testimonials</h2>
+          <div class="row g-4">
+            {% for t in testimonials %}
+              <div class="col-md-6">
+                <div class="border rounded-3 p-3 h-100">
+                  <div class="fw-semibold">{{ t.name }}</div>
+                  {% if t.role %}<div class="muted-small mb-2">{{ t.role }}</div>{% endif %}
+                  <div>“{{ t.quote }}”</div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+

@@ -1,0 +1,42 @@
+:root {
+  --brand: #0d6efd;
+}
+
+.portfolio-hero {
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.portfolio-avatar {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.project-card {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: white;
+  transition: transform 120ms ease-in-out, box-shadow 120ms ease-in-out;
+  position: relative;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+.project-card img {
+  height: 180px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.muted-small {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.95rem;
+}
+

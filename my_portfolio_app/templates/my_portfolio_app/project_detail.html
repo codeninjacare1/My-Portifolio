@@ -1,0 +1,59 @@
+{% extends "my_portfolio_app/base.html" %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+  <div class="bg-white border rounded-3 p-4">
+    <div class="d-flex align-items-start justify-content-between gap-3 flex-wrap mb-3">
+      <div>
+        <h1 class="h3 mb-1">{{ project.title }}</h1>
+        {% if project.summary %}
+          <div class="text-muted">{{ project.summary }}</div>
+        {% endif %}
+      </div>
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'projects' %}">Back to projects</a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        {% if project.image %}
+          <img class="img-fluid rounded-3" src="{{ project.image.url }}" alt="{{ project.title }}" />
+        {% else %}
+          <img
+            class="img-fluid rounded-3"
+            src="https://placehold.co/900x600/png?text={{ project.title|urlencode }}"
+            alt="{{ project.title }}"
+          />
+        {% endif %}
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          {% for tag in project.tags.all %}
+            <span class="badge text-bg-light border">{{ tag.name }}</span>
+          {% empty %}
+            <span class="text-muted small">No tags</span>
+          {% endfor %}
+        </div>
+
+        {% if project.project_url %}
+          <a class="btn btn-primary w-100 mb-2" href="{{ project.project_url }}" target="_blank" rel="noreferrer">
+            Visit Project
+          </a>
+        {% endif %}
+
+        {% if project.repo_url %}
+          <a class="btn btn-outline-primary w-100" href="{{ project.repo_url }}" target="_blank" rel="noreferrer">
+            View Repository
+          </a>
+        {% endif %}
+
+        {% if project.description %}
+          <hr />
+          <h2 class="h5 mb-2">Overview</h2>
+          <div class="text-muted">{{ project.description|linebreaks }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

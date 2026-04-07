@@ -1,0 +1,103 @@
+{% extends "my_portfolio_app/base.html" %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">Projects</h1>
+    <div class="text-muted small">Showing {{ page_obj.paginator.count }} project(s)</div>
+  </div>
+
+  <div class="mb-4">
+    <div class="d-flex flex-wrap gap-2">
+      <a
+        class="btn btn-sm {% if not tag_slug %}btn-primary{% else %}btn-outline-primary{% endif %}"
+        href="{% url 'projects' %}"
+      >
+        All
+      </a>
+      {% for t in tags %}
+        <a
+          class="btn btn-sm {% if tag_slug == t.slug %}btn-primary{% else %}btn-outline-primary{% endif %}"
+          href="{% url 'projects' %}?tag={{ t.slug }}"
+        >
+          {{ t.name }}
+        </a>
+      {% empty %}
+        <span class="text-muted">No tags yet.</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="row g-4">
+    {% for project in page_obj %}
+      <div class="col-md-6 col-lg-4">
+        <div class="project-card h-100 d-flex flex-column">
+          {% if project.image %}
+            <img src="{{ project.image.url }}" alt="{{ project.title }}" />
+          {% else %}
+            <img
+              src="https://placehold.co/800x400/png?text={{ project.title|urlencode }}"
+              alt="{{ project.title }}"
+            />
+          {% endif %}
+          <div class="p-3 d-flex flex-column gap-2 flex-grow-1">
+            <h2 class="h6 mb-0">{{ project.title }}</h2>
+            {% if project.summary %}
+              <div class="muted-small">{{ project.summary|truncatechars:110 }}</div>
+            {% endif %}
+            <div class="d-flex gap-1 flex-wrap mt-1">
+              {% for tag in project.tags.all|slice:":3" %}
+                <span class="badge text-bg-light border">{{ tag.name }}</span>
+              {% endfor %}
+            </div>
+            <div class="mt-auto pt-2">
+              <a class="stretched-link" href="{{ project.get_absolute_url }}">&nbsp;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">No projects match your filter.</div>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if page_obj.has_other_pages %}
+    <nav class="mt-4" aria-label="Project pagination">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if tag_slug %}&tag={{ tag_slug }}{% endif %}">
+              Previous
+            </a>
+          </li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">Previous</span></li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+          {% if page_obj.number == num %}
+            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+          {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ num }}{% if tag_slug %}&tag={{ tag_slug }}{% endif %}">{{ num }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if tag_slug %}&tag={{ tag_slug }}{% endif %}">
+              Next
+            </a>
+          </li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">Next</span></li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+{% endblock %}
+
